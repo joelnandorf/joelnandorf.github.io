@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getExperiments, formatDate } from '../../lib/experiments';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const experiments = await getExperiments();
+---
+
+<BaseLayout
+  title="AI-experiment — nandorf.dev"
+  description="Små AI-experiment: vad jag testade, hur jag gick tillväga och vad som kom ut av det."
+>
+  <section class="measure py-16 md:py-24">
+    <h1
+      class="font-display text-[40px] md:text-[56px] leading-[1.1] tracking-tight text-ink mb-5"
+    >
+      AI-experiment
+    </h1>
+    <p class="text-ink-muted leading-relaxed max-w-[55ch] mb-12 md:mb-16">
+      Saker jag byggt för att förstå vad AI faktiskt klarar. Varje experiment
+      har en körbar version, skärmbilder och en beskrivning av hur jag gick
+      tillväga.
+    </p>
+
+    {
+      experiments.length === 0 ? (
+        <p class="border-t border-outline-variant pt-6 text-ink-muted">
+          Inga experiment publicerade än.
+        </p>
+      ) : (
+        <ol class="border-t border-outline-variant">
+          {experiments.map((e) => (
+            <li class="border-b border-outline-variant">
+              <a
+                href={`${base}/experiment/${e.id}/`}
+                class="group grid gap-x-8 gap-y-2 py-7 no-underline md:grid-cols-[7rem_1fr]"
+              >
+                <span class="font-mono text-[13px] text-ink-muted pt-1.5">
+                  {formatDate(e.data.date)}
+                </span>
+                <span class="block">
+                  <span class="font-display text-2xl text-ink tracking-tight group-hover:text-accent group-focus-visible:text-accent transition-colors">
+                    {e.data.title}
+                    {e.data.draft && (
+                      <span class="font-mono text-xs text-ink-muted ml-2">
+                        utkast
+                      </span>
+                    )}
+                  </span>
+                  <span class="block text-ink-muted leading-relaxed mt-2 max-w-[55ch]">
+                    {e.data.summary}
+                  </span>
+                  <span class="block font-mono text-[12px] text-ink-muted mt-3">
+                    {[e.data.status, ...e.data.tools].join(' · ')}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </section>
+</BaseLayout>

@@ -78,3 +78,56 @@
     max-width: 46rem;
   }
 }
+
+@layer components {
+  /* Brödtext för experimentbeskrivningar (markdown). */
+  .experiment-prose {
+    color: var(--color-ink-muted);
+    line-height: 1.7;
+    max-width: 65ch;
+  }
+  .experiment-prose > * + * {
+    margin-top: 1.1em;
+  }
+  .experiment-prose h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-ink);
+    margin-top: 2em;
+    letter-spacing: -0.01em;
+  }
+  .experiment-prose ul,
+  .experiment-prose ol {
+    padding-left: 1.4em;
+  }
+  .experiment-prose ul {
+    list-style: disc;
+  }
+  .experiment-prose ol {
+    list-style: decimal;
+  }
+  .experiment-prose li + li {
+    margin-top: 0.4em;
+  }
+  .experiment-prose a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .experiment-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    color: var(--color-ink);
+  }
+  .experiment-prose pre {
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    border: 1px solid var(--color-outline-variant);
+  }
+  .experiment-prose strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+}

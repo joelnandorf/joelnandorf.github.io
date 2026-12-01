@@ -37,3 +37,67 @@ content:
         pattern:
           regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
           message: Ange en giltig e-postadress
+
+  - name: experiments
+    label: AI-experiment
+    type: collection
+    path: src/content/experiments
+    format: yaml-frontmatter
+    subfolders: false
+    view:
+      fields: [title, date, status]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titel
+        type: string
+        required: true
+      - name: summary
+        label: Sammanfattning
+        type: text
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        required: true
+      - name: status
+        label: Status
+        type: select
+        required: true
+        options:
+          values: [Pågår, Klar, Parkerad]
+        default: Klar
+      - name: url
+        label: Länk till experimentet (t.ex. /lab/min-demo/)
+        type: string
+      - name: tools
+        label: Verktyg
+        type: string
+        list: true
+      - name: screenshots
+        label: Skärmbilder
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Bild
+            type: image
+            required: true
+          - name: alt
+            label: Alt-text
+            type: string
+            required: true
+          - name: caption
+            label: Bildtext
+            type: string
+      - name: draft
+        label: Utkast (visas inte på sajten)
+        type: boolean
+        default: false
+      - name: body
+        label: Så gick jag tillväga
+        type: rich-text
