@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T19:43:50Z",
+  "title": "Design System: nandorf.dev",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Pappersvit",
+        "canonical": "oklch(98.2% 0.003 85)",
+        "tonalRamp": [
+          "oklch(20% 0.004 85)",
+          "oklch(31% 0.004 85)",
+          "oklch(41% 0.004 85)",
+          "oklch(52% 0.004 85)",
+          "oklch(63% 0.004 85)",
+          "oklch(74% 0.004 85)",
+          "oklch(84% 0.004 85)",
+          "oklch(95% 0.004 85)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Bläck",
+        "canonical": "oklch(22.4% 0.004 165)",
+        "tonalRamp": [
+          "oklch(20% 0.004 165)",
+          "oklch(31% 0.004 165)",
+          "oklch(41% 0.004 165)",
+          "oklch(52% 0.004 165)",
+          "oklch(63% 0.004 165)",
+          "oklch(74% 0.004 165)",
+          "oklch(84% 0.004 165)",
+          "oklch(95% 0.004 165)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Dämpat bläck",
+        "canonical": "oklch(41.6% 0.007 154)",
+        "tonalRamp": [
+          "oklch(20% 0.004 154)",
+          "oklch(31% 0.005 154)",
+          "oklch(41% 0.006 154)",
+          "oklch(52% 0.007 154)",
+          "oklch(63% 0.006 154)",
+          "oklch(74% 0.006 154)",
+          "oklch(84% 0.005 154)",
+          "oklch(95% 0.004 154)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hårlinje",
+        "canonical": "oklch(88.5% 0.007 89)",
+        "tonalRamp": [
+          "oklch(20% 0.004 89)",
+          "oklch(31% 0.005 89)",
+          "oklch(41% 0.006 89)",
+          "oklch(52% 0.007 89)",
+          "oklch(63% 0.006 89)",
+          "oklch(74% 0.006 89)",
+          "oklch(84% 0.005 89)",
+          "oklch(95% 0.004 89)"
+        ]
+      },
+      "terracotta": {
+        "role": "primary",
+        "displayName": "Bränd terrakotta",
+        "canonical": "oklch(55.3% 0.174 38)",
+        "tonalRamp": [
+          "oklch(20% 0.101 38)",
+          "oklch(31% 0.123 38)",
+          "oklch(41% 0.146 38)",
+          "oklch(52% 0.168 38)",
+          "oklch(63% 0.157 38)",
+          "oklch(74% 0.135 38)",
+          "oklch(84% 0.113 38)",
+          "oklch(95% 0.090 38)"
+        ]
+      },
+      "ember": {
+        "role": "primary",
+        "displayName": "Glödande terrakotta (mörkt läge)",
+        "canonical": "oklch(71.0% 0.143 48)",
+        "tonalRamp": [
+          "oklch(20% 0.083 48)",
+          "oklch(31% 0.102 48)",
+          "oklch(41% 0.120 48)",
+          "oklch(52% 0.138 48)",
+          "oklch(63% 0.130 48)",
+          "oklch(74% 0.111 48)",
+          "oklch(84% 0.093 48)",
+          "oklch(95% 0.075 48)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Nattpapper",
+        "canonical": "oklch(18.9% 0.004 165)",
+        "tonalRamp": [
+          "oklch(20% 0.004 165)",
+          "oklch(31% 0.004 165)",
+          "oklch(41% 0.004 165)",
+          "oklch(52% 0.004 165)",
+          "oklch(63% 0.004 165)",
+          "oklch(74% 0.004 165)",
+          "oklch(84% 0.004 165)",
+          "oklch(95% 0.004 165)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Sidrubriker på startsida och index."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sektionsrubriker och titlar i experimentregistret."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Underrubriker i experimentbeskrivningar."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Löptext, högst 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Datum, status, verktyg och meny, i mono."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "color-fade",
+        "value": "color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Färgövergång på länkar och knappar. Sidan har bara färgövergångar, inga rörelser."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "En enda handling per sida, till exempel Öppna experimentet.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Öppna experimentet <span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #c2410c;color:#c2410c;text-decoration:none;font-family:Inter,system-ui,sans-serif;transition:background-color 150ms,color 150ms}.ds-btn:hover,.ds-btn:focus-visible{background:#c2410c;color:#faf9f7}"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Menypost i sidokolumnen, i mono.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Experiment</a>",
+      "css": ".ds-nav{display:inline-block;padding:8px 0;font-family:'IBM Plex Mono',Menlo,monospace;font-size:13px;color:#494d4a;text-decoration:none;transition:color 150ms}.ds-nav:hover{color:#1a1c1b}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Standardlänk i löptext och kontaktuppgifter.",
+      "html": "<a class=\"ds-link\" href=\"#\">joel@example.com</a>",
+      "css": ".ds-link{color:#c2410c;text-decoration:underline;text-decoration-color:#c2410c;text-underline-offset:4px;font-family:Inter,system-ui,sans-serif;font-size:14px}"
+    },
+    {
+      "name": "Experiment Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "En rad i experimentregistret, separerad av hårlinjer.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-date\">nov. 2026</span><span><span class=\"ds-title\">Vikflyg</span><span class=\"ds-sum\">Tre pappersflygplan att vika steg för steg.</span><span class=\"ds-meta\">Klar · JavaScript · SVG</span></span></a>",
+      "css": ".ds-row{display:grid;grid-template-columns:7rem 1fr;gap:8px 32px;padding:28px 0;border-top:1px solid #dbd9d4;border-bottom:1px solid #dbd9d4;text-decoration:none;color:#1a1c1b}.ds-date{font-family:'IBM Plex Mono',Menlo,monospace;font-size:13px;color:#494d4a;padding-top:6px}.ds-title{display:block;font-family:'Libre Caslon Text',Georgia,serif;font-size:24px;letter-spacing:-0.025em;transition:color 150ms}.ds-row:hover .ds-title,.ds-row:focus-visible .ds-title{color:#c2410c}.ds-sum{display:block;margin-top:8px;font-family:Inter,system-ui,sans-serif;color:#494d4a;line-height:1.6}.ds-meta{display:block;margin-top:12px;font-family:'IBM Plex Mono',Menlo,monospace;font-size:12px;color:#494d4a}"
+    },
+    {
+      "name": "Facts List",
+      "kind": "custom",
+      "description": "Metarad med datum, status och verktyg.",
+      "html": "<dl class=\"ds-facts\"><dt>Datum</dt><dd>nov. 2026</dd><dt>Status</dt><dd>Klar</dd><dt>Verktyg</dt><dd>JavaScript, SVG</dd></dl>",
+      "css": ".ds-facts{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:0;padding-top:20px;border-top:1px solid #dbd9d4;font-family:'IBM Plex Mono',Menlo,monospace;font-size:13px}.ds-facts dt{color:#494d4a}.ds-facts dd{margin:0;color:#1a1c1b}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Labbanteckningsboken",
+    "overview": "Sajten är en ordnad anteckningsbok. Varmt papper, en serif som bär rubriker, och mono för det som är en mätning eller en etikett: datum, status, verktyg. En enda färgad penna, bränd terrakotta, används för det som går att klicka på eller som behöver synas. Allt annat är bläck och papper.\n\nKänslan är lugn och redaktionell. Varje sida har ett fokus, mycket luft och en smal läsbredd. Struktur kommer av håll­linjer och placering, inte av rutor. Sidan har en sidokolumn med en tunn linje åt höger som en bokrygg, och innehållet ligger i en kolumn bredvid.",
+    "keyCharacteristics": [
+      "Serif för rubriker, sans för löptext, mono för etiketter och mätvärden.",
+      "En accentfärg, terrakotta, och inga andra.",
+      "Inga skuggor, inga rundade hörn, inga kort.",
+      "Hårlinjer (1px) skiljer sektioner och listrader.",
+      "Ljust och mörkt läge delar samma tokens med nattvärden."
+    ],
+    "rules": [
+      {
+        "name": "The One Pencil Rule",
+        "body": "Terrakotta är det enda som får färg. Om något annat behöver betoning används vikt eller storlek.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "Löptext går aldrig bredare än 65ch, och innehållskolumnen aldrig bredare än 46rem. Skärmbilder får gå ut till 60rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Inga skuggor, inga glöd och inga genomskinliga lager. En yta skiljs från en annan med en 1px hårlinje.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do använda terrakotta för klickbara element och för domänens `.dev`, och inget annat.",
+      "Do sätta etiketter, datum och status i IBM Plex Mono och rubriker i Libre Caslon Text.",
+      "Do skilja sektioner med 1px hårlinjer i `hairline`-färgen.",
+      "Do hålla löptext under 65ch och innehållskolumnen under 46rem.",
+      "Do definiera alla färger som tokens med nattvärden, så båda lägena följer samma struktur."
+    ],
+    "donts": [
+      "Don't använda kort, skuggor, rundade hörn eller genomskinliga lager.",
+      "Don't lägga till en andra accentfärg.",
+      "Don't använda mono som dekoration. Den är till för data och etiketter.",
+      "Don't lägga ikoner eller illustrationer där de inte bär information."
+    ]
+  }
+}

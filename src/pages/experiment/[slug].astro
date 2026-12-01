@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getExperiments, formatDate } from '../../lib/experiments';
+import { getExperiments, formatDate, imageSize } from '../../lib/experiments';
 
 export async function getStaticPaths() {
   const experiments = await getExperiments();
@@ -16,13 +16,14 @@ const { title, summary, date, status, url, tools, screenshots } = entry.data;
 const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const external = url ? /^https?:\/\//.test(url) : false;
+const hasBody = Boolean(entry.body?.trim());
 ---
 
 <BaseLayout title={`${title} — nandorf.dev`} description={summary}>
   <article class="py-16 md:py-24">
     <a
       href={`${base}/experiment/`}
-      class="text-sm text-ink-muted no-underline hover:text-ink"
+      class="inline-flex min-h-11 items-center text-sm text-ink-muted no-underline hover:text-ink"
     >
       ← Alla experiment
     </a>
@@ -41,7 +42,11 @@ const external = url ? /^https?:\/\//.test(url) : false;
         class="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-outline-variant pt-5 font-mono text-[13px]"
       >
         <dt class="text-ink-muted">Datum</dt>
-        <dd class="text-ink">{formatDate(date)}</dd>
+        <dd class="text-ink">
+          <time datetime={date.toISOString().slice(0, 10)}
+            >{formatDate(date)}</time
+          >
+        </dd>
         <dt class="text-ink-muted">Status</dt>
         <dd class="text-ink">{status}</dd>
         {
@@ -62,6 +67,7 @@ const external = url ? /^https?:\/\//.test(url) : false;
             class="mt-8 inline-flex min-h-11 items-center gap-2 border border-accent px-5 text-accent no-underline transition-colors hover:bg-accent hover:text-background focus-visible:bg-accent focus-visible:text-background"
           >
             Öppna experimentet <span aria-hidden="true">↗</span>
+            {external && <span class="sr-only">(öppnas i ny flik)</span>}
           </a>
         )
       }
@@ -74,34 +80,51 @@ const external = url ? /^https?:\/\//.test(url) : false;
             Skärmbilder
           </h2>
           <div class="grid gap-x-6 gap-y-10 md:grid-cols-2">
-            {screenshots.map((s, i) => (
-              <figure class={i === 0 ? 'md:col-span-2' : ''}>
-                <img
-                  src={s.src}
-                  alt={s.alt}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  class="w-full border border-outline-variant bg-surface-container-low"
-                />
-                {s.caption && (
-                  <figcaption class="mt-3 text-sm text-ink-muted leading-relaxed max-w-[55ch]">
-                    {s.caption}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
+            {screenshots.map((s, i) => {
+              const size = imageSize(s.src);
+              return (
+                <figure class={i === 0 ? 'md:col-span-2' : ''}>
+                  <a
+                    href={s.src}
+                    target="_blank"
+                    rel="noopener"
+                    class="block"
+                    aria-label={`Öppna bilden i full storlek: ${s.alt}`}
+                  >
+                    <img
+                      src={s.src}
+                      alt={s.alt}
+                      width={size?.width}
+                      height={size?.height}
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="h-auto w-full border border-outline-variant bg-surface-container-low"
+                    />
+                  </a>
+                  {s.caption && (
+                    <figcaption class="mt-3 text-sm text-ink-muted leading-relaxed max-w-[55ch]">
+                      {s.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            })}
           </div>
         </section>
       )
     }
 
-    <section class="measure mt-14 md:mt-20">
-      <h2 class="font-display text-2xl tracking-tight text-ink mb-6">
-        Så gick jag tillväga
-      </h2>
-      <div class="experiment-prose">
-        <Content />
-      </div>
-    </section>
+    {
+      hasBody && (
+        <section class="measure mt-14 md:mt-20">
+          <h2 class="font-display text-2xl tracking-tight text-ink mb-6">
+            Så gick jag tillväga
+          </h2>
+          <div class="experiment-prose">
+            <Content />
+          </div>
+        </section>
+      )
+    }
   </article>
 </BaseLayout>
