@@ -1,6 +1,6 @@
 ---
-name: experimentanteckningar
-description: Skriver ner anteckningar för ett AI-experiment som en post under src/content/experiments/. Använd när Joel vill dokumentera, skriva upp eller publicera ett experiment, eller säger "anteckningar", "skriv ner experimentet" eller /experimentanteckningar. Underlag är experimentets repo, Claude-historiken och Joels egna reflektioner.
+name: experiment-writer
+description: Skriver ner anteckningar för ett AI-experiment som en post under src/content/experiments/. Använd när Joel vill dokumentera, skriva upp eller publicera ett experiment, eller säger "anteckningar", "skriv ner experimentet" eller /experiment-writer. Underlag är experimentets repo, Claude-historiken och Joels egna reflektioner.
 ---
 
 # Experimentanteckningar
