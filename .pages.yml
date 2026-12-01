@@ -78,6 +78,22 @@ content:
         label: Verktyg
         type: string
         list: true
+      - name: plugins
+        label: Plugins (länka till repot om det finns)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Namn
+            type: string
+            required: true
+          - name: url
+            label: Länk till repot
+            type: string
+      - name: skills
+        label: Skills (t.ex. plugin:skill)
+        type: string
+        list: true
       - name: screenshots
         label: Skärmbilder
         type: object

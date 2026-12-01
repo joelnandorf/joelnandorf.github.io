@@ -5,6 +5,13 @@ date: 2026-11-30
 status: Klar
 url: /vikflyg/
 tools: [Claude Code, JavaScript, SVG, Cesium]
+plugins:
+  - name: mattpocock-skills
+    url: https://github.com/mattpocock/skills
+skills:
+  - mattpocock-skills:setup-matt-pocock-skills
+  - mattpocock-skills:to-spec
+  - mattpocock-skills:pr
 screenshots:
   - src: /media/experiments/vikflyg/omslag.png
     alt: Omslaget till Vikflyg med rubriken "Vik ett pappersflygplan som flyger", en innehållsförteckning med tre modeller och ett vikdiagram till höger.
