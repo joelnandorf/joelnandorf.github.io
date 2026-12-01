@@ -48,6 +48,15 @@ Samma kväll frågade jag: _hur kan jag göra en flygsimulator med pappersflygpl
 
 Det gav PR #3 och 40 tester.
 
-### Vad som är provat och inte
+### Det som fungerar
 
-Allt är provat i headless Chromium, inte på en riktig telefon. Terräng och 3D-byggnader med en Cesium ion-token är inte provade, och flygvärdena (till exempel vingytan) är uppskattningar som behöver justeras efter hur det känns att flyga.
+- Vikmotorn och flygfysiken: 40 tester går igenom (`npm test`, kört i dag mot repot).
+- Sidan med de tre modellerna är granskad i headless Chromium på dator, mobil och i utskrift. Utskriften hade två sidor per modell i stället för en, och det rättades.
+- Simulatorn kastar planet från sju platser i tre spelsätt, och rekorden sparas i webbläsaren.
+
+### Det som inte fungerar eller inte är provat
+
+- Inget är provat på en riktig telefon, bara i headless Chromium. Pekstyrningen med spak och kastknapp har alltså aldrig hållits i en hand.
+- Terräng och 3D-byggnader kräver en gratis Cesium ion-token och är inte provade. Utan token flyger planet över OpenStreetMap-kartan på ett platt klot.
+- Flygvärdena, till exempel vingytan, är uppskattningar. Om ett plan _känns_ rätt att flyga är inte bedömt, och planet ritas 25 gånger större än verkligheten för att synas.
+- Googles fotorealistiska miljöer är inte med. Jag valde bort dem för att slippa nyckeln och villkoren.
