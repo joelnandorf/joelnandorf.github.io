@@ -35,9 +35,12 @@ const experiments = await getExperiments();
                 href={`${base}/experiment/${e.id}/`}
                 class="group grid gap-x-8 gap-y-2 py-7 no-underline md:grid-cols-[7rem_1fr]"
               >
-                <span class="font-mono text-[13px] text-ink-muted pt-1.5">
+                <time
+                  datetime={e.data.date.toISOString().slice(0, 10)}
+                  class="font-mono text-[13px] text-ink-muted pt-1.5"
+                >
                   {formatDate(e.data.date)}
-                </span>
+                </time>
                 <span class="block">
                   <span class="font-display text-2xl text-ink tracking-tight group-hover:text-accent group-focus-visible:text-accent transition-colors">
                     {e.data.title}

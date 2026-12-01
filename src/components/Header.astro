@@ -23,7 +23,7 @@ const current = Astro.url.pathname;
     >
       <a
         href={`${base}/experiment/`}
-        class="text-ink-muted no-underline hover:text-ink py-2"
+        class="py-2 text-ink-muted no-underline hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:underline-offset-4"
         aria-current={current.startsWith(`${base}/experiment`)
           ? 'page'
           : undefined}

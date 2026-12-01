@@ -27,6 +27,40 @@ typography:
     fontWeight: 400
     lineHeight: 1.1
     letterSpacing: '-0.025em'
+  display-detail:
+    fontFamily: 'Libre Caslon Text, Georgia, Times New Roman, serif'
+    fontSize: '3.25rem'
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: '-0.025em'
+  display-compact:
+    fontFamily: 'Libre Caslon Text, Georgia, Times New Roman, serif'
+    fontSize: '2.5rem'
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: '-0.025em'
+  display-detail-compact:
+    fontFamily: 'Libre Caslon Text, Georgia, Times New Roman, serif'
+    fontSize: '2.25rem'
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: '-0.025em'
+  wordmark:
+    fontFamily: 'IBM Plex Mono, Menlo, Monaco, monospace'
+    fontSize: '1.0625rem'
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: '-0.025em'
+  label-small:
+    fontFamily: 'IBM Plex Mono, Menlo, Monaco, monospace'
+    fontSize: '0.75rem'
+    fontWeight: 400
+    lineHeight: 1.6
+  caption:
+    fontFamily: 'IBM Plex Mono, Menlo, Monaco, monospace'
+    fontSize: '0.6875rem'
+    fontWeight: 400
+    lineHeight: 1.6
   headline:
     fontFamily: 'Libre Caslon Text, Georgia, Times New Roman, serif'
     fontSize: '1.5rem'
@@ -129,11 +163,11 @@ Varma off-whites och nästan svart bläck, med en enda jordnära accent.
 
 ### Hierarchy
 
-- **Display** (400, 2.5rem mobil / 3.5rem dator, 1.1, tracking −0.025em): sidrubrik på startsidan och experimentindexet. Detaljsidor använder 2.25 / 3.25rem med `text-balance`.
+- **Display** (400, 2.5rem mobil / 3.5rem dator, 1.1, tracking −0.025em): sidrubrik på startsidan och experimentindexet (stegen `display-compact` och `display`). Detaljsidor använder 2.25rem / 3.25rem (`display-detail-compact` och `display-detail`) med `text-balance`.
 - **Headline** (400, 1.5rem, tracking −0.025em): sektionsrubriker som "Skärmbilder" och titlar i experimentlistan.
 - **Title** (400, 1.25rem, tracking −0.01em): underrubriker i experimentbeskrivningar.
 - **Body** (400, 1rem, 1.6 / 1.7 i beskrivningar): löptext, högst 55–65ch. Ingresser är 1.125rem.
-- **Label** (400, 0.8125rem / 0.75rem, mono): datum, status, verktyg och menyn. Sidokolumnens namnrad är 0.6875rem.
+- **Label** (400, 0.8125rem, mono): datum, status, verktyg och menyn. `label-small` (0.75rem) används för status- och verktygsraden i registret, `caption` (0.6875rem) för namnraden i sidokolumnen och `wordmark` (1.0625rem) för logotypen.
 
 ### Named Rules
 
@@ -192,6 +226,7 @@ Rektangulärt och rakt. Inga rundade hörn någonstans: knappar, bilder och fakt
 - **Do** sätta etiketter, datum och status i IBM Plex Mono och rubriker i Libre Caslon Text.
 - **Do** skilja sektioner med 1px hårlinjer i `hairline`-färgen.
 - **Do** hålla löptext under 65ch och innehållskolumnen under 46rem.
+- **Do** visa tangentbordsfokus med en 2px terrakottaring och 3px avstånd, på alla interaktiva element.
 - **Do** definiera alla färger som tokens med nattvärden, så båda lägena följer samma struktur.
 
 ### Don't:
