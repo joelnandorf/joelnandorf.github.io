@@ -37,7 +37,7 @@ screenshots:
   - src: /media/experiments/streetlight-nu/mobil.png
     alt: Startsidan i mobilbredd, 390 px, med rubrik, två knappar, gatlyktan skymtande och kakrutan längst ner.
     caption: Startsidan i mobil. Kakrutan täcker nederkanten tills besökaren väljer.
-draft: true
+draft: false
 ---
 
 Streetlight är webbplatsen för en ideell förening som betalar skolgången för 20 fadderbarn i Addis Abeba. Man kan bli fadder, ge ett julpaket, läsa nyheter och läsa föreningens historia, och föreningen ändrar texter, siffror och nyheter själv utan att röra koden.
