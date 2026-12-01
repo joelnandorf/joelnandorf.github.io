@@ -24,9 +24,19 @@ Bilderna är huvudinnehållet. Välj 4–6 som tillsammans visar experimentet fr
 - Skriv `alt` som beskriver vad som syns, och en `caption` på en mening som säger varför bilden är med.
 - Visa också det som inte fungerar om det går att fånga (felläge, tomt tillstånd, trasig layout).
 
+## Plugins och skills
+
+Fyll i `plugins` (namn och `url` till repot om det finns) och `skills` (som `plugin:skill`) med det som verkligen användes i experimentets sessioner.
+
+- Hämta dem ur Claude-historiken: `Skill`-anrop, `/kommandon` i Joels prompter och filer som lästs under plugin-mappar. Plugin-mappen under `~/.claude/plugins/` visar vilka skills ett plugin har.
+- Ta bara med det som syns i historiken. Är ett anrop osynligt men troligt (till exempel en spec i skillens mall), fråga Joel i stället för att lista det.
+- Länka till repot bara om du sett länken i historiken, README eller plugin-metadata. Gissa inte url:er. Saknas länk, utelämna `url`.
+- Läs äldre händelser med `before_id` på `list_events`. Första sidan visar bara de senaste.
+- Skills du själv kör för att skriva posten, som `humanizer`, hör inte hit.
+
 ## Skriv posten
 
-Fil: `src/content/experiments/<namn>.md`. Följ schemat i `src/content.config.ts` (`title`, `summary`, `date`, `status`, `url`, `tools`, `screenshots`, `draft`). Status är `Pågår`, `Klar` eller `Parkerad`. Börja med `draft: true` tills Joel godkänt.
+Fil: `src/content/experiments/<namn>.md`. Följ schemat i `src/content.config.ts` (`title`, `summary`, `date`, `status`, `url`, `tools`, `plugins`, `skills`, `screenshots`, `draft`). Status är `Pågår`, `Klar` eller `Parkerad`. Börja med `draft: true` tills Joel godkänt.
 
 Brödtexten är beskrivningen på sidan och ska rymmas på en skärm eller två. Rubriknivå `###`, svenska, jag-form, saklig ton. Använd bara de avsnitt som behövs:
 
@@ -53,4 +63,5 @@ Kör alltid skillen `humanizer` på brödtexten, `summary` och alla `alt` och `c
 
 1. `npm run format` och `npm run build` ska gå igenom.
 2. Förhandsgranska med `npm run dev` och titta på sidan `/experiment/<namn>/`.
-3. Lista för Joel vad du hämtat från repo, historik respektive hans egna ord, och vad du lämnat osagt. Committa inte och sätt inte `draft: false` utan att Joel ber om det.
+3. Lista för Joel vilka plugins och skills du tagit med och vilka du är osäker på.
+4. Lista för Joel vad du hämtat från repo, historik respektive hans egna ord, och vad du lämnat osagt. Committa inte och sätt inte `draft: false` utan att Joel ber om det.
