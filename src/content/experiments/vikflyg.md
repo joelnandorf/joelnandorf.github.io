@@ -11,6 +11,7 @@ plugins:
 skills:
   - mattpocock-skills:setup-matt-pocock-skills
   - mattpocock-skills:to-spec
+  - mattpocock-skills:implement
   - mattpocock-skills:pr
 screenshots:
   - src: /media/experiments/vikflyg/omslag.png
