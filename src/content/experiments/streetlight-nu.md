@@ -72,3 +72,5 @@ Streetlight är webbplatsen för en ideell förening som betalar skolgången fö
 ### Reflektion
 
 Det som överraskade mig var att designen blev oväntat välgjord och stämde överens med hur jag tänker mig Streetlight.
+
+Jag skulle välja en annan hosting än GitHub Pages för en så här omfattande sajt. Jag kunde bara publicera `master`, inte andra grenar, och det hade varit bra för att förhandsgranska PR:er.
