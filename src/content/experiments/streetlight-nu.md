@@ -51,20 +51,6 @@ Streetlight är webbplatsen för en ideell förening som betalar skolgången fö
 5. Betalning och formulär hämtas från den externa tjänsten Repejo. Vilka externa anrop som är tillåtna står i ADR 0003, och Google Tag Manager laddas först när besökaren har accepterat i kakrutan (ADR 0004).
 6. I november tillkom funktionsflaggor (`pa`, `av`, `ejProduktion`) som föreningen styr i Pages CMS, och julinsamlingen Ge ett julpaket. Sidan startar och slutar på datum som föreningen anger. Länken i menyn syns bara medan insamlingen pågår, en vecka före och efter.
 
-- Enhetstesterna: 133 gick igenom i 13 filer (`npm test`, kört i dag).
-- Bygget: `npm run build` gav 12 sidor utan fel (kört i dag).
-- Sidorna på bilderna är öppnade i headless Chromium mot det byggda resultatet, på dator (1280 px) och mobil (390 px).
-- Enligt sessionernas egna sammanfattningar gick Playwright-testerna med tillgänglighetskontroll (axe) igenom vid flera tillfällen, till exempel 223 godkända och 6 överhoppade den 14 november. Jag har inte kört dem själv i den här genomgången.
-
-- Repejos formulär och betalning är aldrig sedda fungera i den här genomgången. Lokalt visas bara platshållare, och i en session den 17 november gick det inte att nå den riktiga sajten.
-- Jag har inte kört `npm run check` eller `npm run test:e2e`, så "klar" enligt `CLAUDE.md` är inte bekräftat av mig.
-- Flera sessioner slutar med att Pages CMS-formulär inte är provade i själva CMS:et, till exempel fälten för bilder på historiesidorna.
-- Mätningen med Google Tag Manager (GTM-PPLM8TZG) är inte verifierad hos Google eller Repejo.
-- Ett Cloudflare Workers-bygge misslyckades i en session den 28 och 29 november. Jag har inte kontrollerat hur det slutade eller var sajten ligger just nu.
-- Enligt en session den 2 november var bara 1995 och idag ifyllda på historiesidan. Jag har inte kontrollerat hur det ser ut nu.
-- Samtycke till bilder på barn och familjer ansvarar föreningen för. Bygget kontrollerar det inte.
-- E-postutskick och CRM för faddrar finns bara som research i `docs/research/`, inte som något som körs.
-
 ### Reflektion
 
 Det som överraskade mig var att designen blev oväntat välgjord och stämde överens med hur jag tänker mig Streetlight.
