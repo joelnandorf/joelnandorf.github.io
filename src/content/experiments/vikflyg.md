@@ -4,7 +4,7 @@ summary: Tre pappersflygplan att vika steg för steg, ritade som i en japansk or
 date: 2026-11-30
 status: Klar
 url: /vikflyg/
-tools: [JavaScript, SVG, Cesium]
+tools: [Claude Code, JavaScript, SVG, Cesium]
 screenshots:
   - src: /media/experiments/vikflyg/omslag.png
     alt: Omslaget till Vikflyg med rubriken "Vik ett pappersflygplan som flyger", en innehållsförteckning med tre modeller och ett vikdiagram till höger.
@@ -26,14 +26,28 @@ draft: false
 
 Vikflyg lär ut tre pappersflygplan på ett vanligt A4: **Pilen** (10 steg, snabb och rak), **Glidaren** (13 steg, långsam och svävande) och **Nakamura-låset** (12 steg, lång och stabil). Det som skiljer sidan från en vanlig vikanvisning är att diagrammet viks framför dig, så att du ser exakt vart papperet ska.
 
-### Upplägget
+### Så började det
 
-1. **Vikningarna är data.** Varje modell är en lista med steg, och varje steg är en vikning på arket (en dal- eller bergvikning mellan två punkter, på ett A4 på 210 × 297 mm), en vridning eller en utfällning. Diagrammen ritas som SVG utifrån den datan.
-2. **En spelare går igenom stegen.** Knapparna Förra, Vik igen och Nästa steg styr animationen, och stegen i texten till vänster följer med.
-3. **Formen kommer från en tryckt bok.** Sidan är satt som en japansk bok från Edoperioden, med ram, mittremsa med modellens namn och steg, och en tråd längs omslagets kant. Det ger varje modell ett eget uppslag.
-4. **Diagramtecknen förklaras först.** Avsnittet "Så läser du diagrammen" går igenom de fem tecknen innan någon vikning börjar.
-5. **Planen tål att skrivas ut.** Knappen _Visa alla steg på ett ark_ samlar hela vikningen, och utskriften blir ett A4 per modell. En service worker cachar filerna så att sidan fungerar offline vid vikbordet.
+Vikflyg började som en Claude-artefakt: en enda HTML-sida som lär ut tre modeller på ett A4, **Pilen** (10 steg), **Glidaren** (13) och **Nakamura-låset** (12), med animerade diagram i stil med en japansk origamibok. Den 30 november gjorde jag den till en riktig sajt i ett eget repo, [joelnandorf/vikflyg](https://github.com/joelnandorf/vikflyg).
+
+### Från artefakt till sajt
+
+1. **Spec först.** Jag gav Claude artefakten och körde `to-spec` från Matt Pococks skills. Innan det ställde Claude upp repot: GitHub Issues som ärendehantering, fyra triage-etiketter och en `CLAUDE.md` som pekar på dem.
+2. **Ett enda testställe.** Claude föreslog att bara vikmotorn skulle testas (en modelldefinition in, papperets tillstånd per steg ut). Jag svarade "seam OK", och specen publicerades som ärende #1: statisk och offline, på svenska, med animerade diagram, ett 3D-plan i sista steget, en notationsguide, en felsökningstabell, utskrift och en kort historik.
+3. **Genomförande.** Jag skrev "implement issue 1". Claude delade upp artefaktens skript i moduler (`engine`, `draw`, `models`, `player`, `main`), skrev 12 tester för vikmotorn och granskade sidan i en riktig webbläsare på dator, mobil och i utskrift. Där visade sig att varje modell hamnade på två utskriftssidor, trots att specen sa ett A4 per modell, och det rättades. Resultatet blev PR #2.
 
 ### Flygsimulatorn
 
-Som en förlängning finns en prototyp där man kastar de tre planen över en karta. Den använder Cesium med OpenStreetMap-kartor, räknar flygningen 120 gånger per sekund och har egna flygegenskaper för varje modell. Planet ritas 25 gånger större än verkligheten så att man kan se det. Det finns tre spelsätt: längst, längst tid i luften och att träffa en målcirkel.
+Samma kväll frågade jag: _hur kan jag göra en flygsimulator med pappersflygplanen, där de kastas från kända platser med verkliga miljöer?_ Claude svarade med tre delar och ett svårt val: Cesium med Googles fotorealistiska 3D-miljöer (kräver nyckel och binder en till Googles villkor), Cesium ion med fri nivå, eller three.js med egna modeller. Jag valde gratisvarianten och byggde sedan i fem steg, där varje steg var ett förslag från Claude som jag godkände med ett kort "ja":
+
+1. **Prototyp:** fysik för en glidare som punktmassa (lyft, motstånd, stall, sväng, vind, landning) och fyra startplatser. Fysiken ligger som ren kod med tester.
+2. **Tre flygegenskaper:** Pilen vill ha ett hårt kast och flyger snabbt, Glidaren är långsammast och sjunker minst, Nakamura-låset har bäst glidtal och flyger längst.
+3. **Platser, mål och poäng:** sju platser, tre spelsätt (längst, längst tid i luften, träffa målet) och rekord som sparas i webbläsaren.
+4. **Pekstyrning:** en analog spak och en kastknapp för mobil.
+5. **Vikta 3D-modeller:** planet ritas från själva vikningen i stället för som lådor, med skuggning efter lutning.
+
+Det gav PR #3 och 40 tester.
+
+### Vad som är provat och inte
+
+Allt är provat i headless Chromium, inte på en riktig telefon. Terräng och 3D-byggnader med en Cesium ion-token är inte provade, och flygvärdena (till exempel vingytan) är uppskattningar som behöver justeras efter hur det känns att flyga.
