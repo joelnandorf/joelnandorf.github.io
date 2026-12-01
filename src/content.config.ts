@@ -13,4 +13,28 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { pages };
+const experiments = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/experiments' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    status: z.enum(['Pågår', 'Klar', 'Parkerad']).default('Klar'),
+    // Sökväg på nandorf.dev (t.ex. /lab/min-demo/) eller full URL.
+    url: z.string().optional(),
+    tools: z.array(z.string()).default([]),
+    screenshots: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string().optional(),
+        }),
+      )
+      .default([]),
+    // Utkast syns bara i dev-servern.
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { pages, experiments };

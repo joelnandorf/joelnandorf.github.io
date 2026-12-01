@@ -39,7 +39,8 @@ src/
 ├── components/  # Header och Footer
 ├── content/     # Redigerbart innehåll (Pages CMS)
 ├── layouts/     # Sidlayout
-├── pages/       # Startsida och 404
+├── lib/         # Hjälpfunktioner (experiment)
+├── pages/       # Startsida, experiment och 404
 └── styles/      # Globala stilar
 ```
 
@@ -50,3 +51,11 @@ Texten på startsidan ligger i [`src/content/pages/home.md`](src/content/pages/h
 ## Deploy
 
 Varje push till `main` bygger och publicerar sajten till GitHub Pages via workflowen i [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+
+## Lägga till ett AI-experiment
+
+Varje experiment är en markdown-fil i [`src/content/experiments/`](src/content/experiments) (eller **AI-experiment** i Pages CMS). Fälten: titel, sammanfattning, datum, status, länk, verktyg och skärmbilder. Själva texten under frontmattern är beskrivningen "Så gick jag tillväga".
+
+- **Länk:** experimentet kan ligga i `public/`, t.ex. `public/vikflyg/index.html`, och länkas som `/vikflyg/`. Det hamnar då på `nandorf.dev/vikflyg/`.
+- **Skärmbilder:** lägg filerna i `public/media/experiments/<namn>/` och ange sökvägen `/media/experiments/<namn>/bild.png`.
+- **Utkast:** `draft: true` visas bara i dev-servern, inte i produktion.

@@ -1,5 +1,6 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const current = Astro.url.pathname;
 ---
 
 <header
@@ -16,6 +17,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     >
       nandorf<span class="text-accent">.dev</span>
     </a>
+    <nav
+      aria-label="Huvudmeny"
+      class="flex items-center gap-5 md:flex-col md:items-start md:gap-1 md:mt-10 font-mono text-[13px]"
+    >
+      <a
+        href={`${base}/experiment/`}
+        class="text-ink-muted no-underline hover:text-ink py-2"
+        aria-current={current.startsWith(`${base}/experiment`)
+          ? 'page'
+          : undefined}
+      >
+        Experiment
+      </a>
+    </nav>
   </div>
 
   <div class="flex items-center md:hidden">
