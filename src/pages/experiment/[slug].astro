@@ -12,7 +12,17 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, summary, date, status, url, tools, screenshots } = entry.data;
+const {
+  title,
+  summary,
+  date,
+  status,
+  url,
+  tools,
+  plugins,
+  skills,
+  screenshots,
+} = entry.data;
 const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const external = url ? /^https?:\/\//.test(url) : false;
@@ -54,6 +64,36 @@ const hasBody = Boolean(entry.body?.trim());
             <>
               <dt class="text-ink-muted">Verktyg</dt>
               <dd class="text-ink">{tools.join(', ')}</dd>
+            </>
+          )
+        }
+        {
+          plugins.length > 0 && (
+            <>
+              <dt class="text-ink-muted">Plugins</dt>
+              <dd class="text-ink">
+                {plugins.map((p, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    {p.url ? (
+                      <a href={p.url} target="_blank" rel="noopener">
+                        {p.name}
+                        <span class="sr-only"> (öppnas i ny flik)</span>
+                      </a>
+                    ) : (
+                      p.name
+                    )}
+                  </>
+                ))}
+              </dd>
+            </>
+          )
+        }
+        {
+          skills.length > 0 && (
+            <>
+              <dt class="text-ink-muted">Skills</dt>
+              <dd class="text-ink">{skills.join(', ')}</dd>
             </>
           )
         }

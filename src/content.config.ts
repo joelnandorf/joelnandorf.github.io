@@ -23,6 +23,11 @@ const experiments = defineCollection({
     // Sökväg på nandorf.dev (t.ex. /lab/min-demo/) eller full URL.
     url: z.string().optional(),
     tools: z.array(z.string()).default([]),
+    // Claude Code-plugins och skills som användes, med länk till repot om det finns.
+    plugins: z
+      .array(z.object({ name: z.string(), url: z.string().url().optional() }))
+      .default([]),
+    skills: z.array(z.string()).default([]),
     screenshots: z
       .array(
         z.object({
