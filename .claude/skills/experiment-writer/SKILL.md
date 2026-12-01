@@ -42,22 +42,20 @@ Brödtexten är beskrivningen på sidan och ska rymmas på en skärm eller två.
 
 - **Ingress.** Två meningar: vad det är och vad man kan göra med det.
 - **Så gick det till.** Tre till fem punkter i tidsordning. Ta med Joels verkliga val ("jag valde X framför Y för att …"), inte en genomgång av varje steg.
-- **Det som fungerar.** Bara det som är provat, med hur det provades (testantal, webbläsare, enhet).
-- **Det som inte fungerar eller inte är provat.** Lika konkret och lika framträdande som föregående avsnitt. Namnge felen, genvägarna och antagandena. Skriv aldrig "i princip klart" eller "fungerar bra" utan belägg.
 - **Reflektion.** Två till fyra meningar ur Joels egna svar. Hoppa över avsnittet om Joel inte gett någon.
 
 ## Regler
 
 - Konkret före allmänt: siffror, filnamn och PR-nummer i stället för adjektiv.
 - Inga påhittade motiv, resultat, mätvärden eller citat. Osäkert, ta bort eller fråga.
-- Ett påstående om att något fungerar kräver att du eller Joel sett det fungera. Annars hör det hemma under "inte provat".
+- Ett påstående om att något fungerar kräver att du eller Joel sett det fungera. Annars skriver du att det inte är provat, eller utelämnar det.
 - Håll det kort. Om en mening inte tillför något som bilden eller koden inte redan visar, stryk den.
 - Skriv utan AI-klichéer (inga "inte X utan Y", staplade tretal eller säljspråk).
 - Eventuellt nytt fält i frontmattern kräver ändring i både `src/content.config.ts` och `.pages.yml`.
 
 ## Humanizer
 
-Kör alltid skillen `humanizer` på brödtexten, `summary` och alla `alt` och `caption` innan du avslutar. Gör det som filläge: ändra bara prosa och lämna frontmatterns nycklar, länkar, sökvägar och kod orörda. Humanizern får inte lägga till eller ta bort fakta, siffror eller reflektioner. Jämför före och efter, och återställ allt som ändrat innebörd, särskilt under "Det som inte fungerar".
+Kör alltid skillen `humanizer` på brödtexten, `summary` och alla `alt` och `caption` innan du avslutar. Gör det som filläge: ändra bara prosa och lämna frontmatterns nycklar, länkar, sökvägar och kod orörda. Humanizern får inte lägga till eller ta bort fakta, siffror eller reflektioner. Jämför före och efter, och återställ allt som ändrat innebörd, särskilt där posten nämner fel, genvägar eller sådant som inte är provat.
 
 ## Avslut
 
