@@ -56,6 +56,6 @@ Varje push till `main` bygger och publicerar sajten till GitHub Pages via workfl
 
 Varje experiment är en markdown-fil i [`src/content/experiments/`](src/content/experiments) (eller **AI-experiment** i Pages CMS). Fälten: titel, sammanfattning, datum, status, länk, verktyg och skärmbilder. Själva texten under frontmattern är beskrivningen "Så gick jag tillväga".
 
-- **Länk:** experimentet kan ligga i `public/`, t.ex. `public/lab/min-demo/index.html`, och länkas som `/lab/min-demo/`. Det hamnar då på `nandorf.dev/lab/min-demo/`.
+- **Länk:** experimentet kan ligga i `public/`, t.ex. `public/vikflyg/index.html`, och länkas som `/vikflyg/`. Det hamnar då på `nandorf.dev/vikflyg/`.
 - **Skärmbilder:** lägg filerna i `public/media/experiments/<namn>/` och ange sökvägen `/media/experiments/<namn>/bild.png`.
 - **Utkast:** `draft: true` visas bara i dev-servern, inte i produktion.
