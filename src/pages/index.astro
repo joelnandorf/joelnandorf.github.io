@@ -1,27 +1,29 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const home = await getEntry('pages', 'home');
+if (!home) throw new Error('Saknar src/content/pages/home.md');
+const { title, description, heading, intro, email } = home.data;
 ---
 
-<BaseLayout
-  title="nandorf.dev"
-  description="Joel Nandorf — tech lead i Umeå som jobbar med AI i produktion."
->
+<BaseLayout title={title} description={description}>
   <section class="measure py-16 md:py-24">
     <h1
       class="font-display text-[40px] md:text-[56px] leading-[1.1] tracking-tight text-ink mb-7"
     >
-      Joel Nandorf
+      {heading}
     </h1>
 
     <p class="text-ink-muted leading-relaxed mb-10 max-w-[55ch]">
-      Tech lead i Umeå.
+      {intro}
     </p>
 
     <p class="text-sm text-ink-muted">
       <a
-        href="mailto:joel.nandorf@gmail.com"
+        href={`mailto:${email}`}
         class="text-accent underline decoration-accent underline-offset-4"
-        >joel.nandorf@gmail.com</a
+        >{email}</a
       >
     </p>
   </section>

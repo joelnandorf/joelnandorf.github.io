@@ -1,0 +1,39 @@
+# Konfiguration för Pages CMS (https://pagescms.org)
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: pages
+    label: Sidor
+    type: collection
+    path: src/content/pages
+    format: yaml-frontmatter
+    subfolders: false
+    view:
+      fields: [title, heading]
+      primary: title
+    fields:
+      - name: title
+        label: Sidtitel (SEO)
+        type: string
+        required: true
+      - name: description
+        label: Beskrivning (SEO)
+        type: text
+        required: true
+      - name: heading
+        label: Rubrik
+        type: string
+        required: true
+      - name: intro
+        label: Presentation
+        type: text
+        required: true
+      - name: email
+        label: E-postadress
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Ange en giltig e-postadress
