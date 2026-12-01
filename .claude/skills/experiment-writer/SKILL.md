@@ -33,6 +33,7 @@ Fyll i `plugins` (namn och `url` till repot om det finns) och `skills` (som `plu
 - Länka till repot bara om du sett länken i historiken, README eller plugin-metadata. Gissa inte url:er. Saknas länk, utelämna `url`.
 - Läs äldre händelser med `before_id` på `list_events`. Första sidan visar bara de senaste.
 - Skills du själv kör för att skriva posten, som `humanizer`, hör inte hit.
+- Skills ska alltid benämnas med `/` framför, till exempel `/mattpocock-skills:to-spec`. Det gäller i frontmattern, brödtexten, bildtexter och dina rapporter till Joel. Sidan grupperar skills per plugin och visar `/` framför varje namn, så plugins får ingen egen rubrik.
 
 ## Skriv posten
 

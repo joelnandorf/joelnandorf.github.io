@@ -27,6 +27,28 @@ const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const external = url ? /^https?:\/\//.test(url) : false;
 const hasBody = Boolean(entry.body?.trim());
+
+// Gruppera skills per plugin (skills skrivs som "plugin:skill"). Skills utan
+// plugin hamnar sist i en grupp utan namn. Skills visas alltid med / framför.
+const groups = new Map<
+  string,
+  { name: string; url?: string; skills: string[] }
+>();
+for (const p of plugins) groups.set(p.name, { ...p, skills: [] });
+const loose: string[] = [];
+for (const raw of skills) {
+  const skill = raw.replace(/^\//, '');
+  const [prefix, ...rest] = skill.split(':');
+  const label = `/${rest.length ? rest.join(':') : skill}`;
+  if (rest.length === 0) {
+    loose.push(label);
+    continue;
+  }
+  const group = groups.get(prefix) ?? { name: prefix, skills: [] };
+  group.skills.push(label);
+  groups.set(prefix, group);
+}
+const skillGroups = [...groups.values()];
 ---
 
 <BaseLayout title={`${title} — nandorf.dev`} description={summary}>
@@ -68,32 +90,27 @@ const hasBody = Boolean(entry.body?.trim());
           )
         }
         {
-          plugins.length > 0 && (
-            <>
-              <dt class="text-ink-muted">Plugins</dt>
-              <dd class="text-ink">
-                {plugins.map((p, i) => (
-                  <>
-                    {i > 0 && ', '}
-                    {p.url ? (
-                      <a href={p.url} target="_blank" rel="noopener">
-                        {p.name}
-                        <span class="sr-only"> (öppnas i ny flik)</span>
-                      </a>
-                    ) : (
-                      p.name
-                    )}
-                  </>
-                ))}
-              </dd>
-            </>
-          )
-        }
-        {
-          skills.length > 0 && (
+          (skillGroups.length > 0 || loose.length > 0) && (
             <>
               <dt class="text-ink-muted">Skills</dt>
-              <dd class="text-ink">{skills.join(', ')}</dd>
+              <dd class="text-ink">
+                <ul class="m-0 list-none space-y-1 p-0">
+                  {skillGroups.map((g) => (
+                    <li>
+                      {g.url ? (
+                        <a href={g.url} target="_blank" rel="noopener">
+                          {g.name}
+                          <span class="sr-only"> (öppnas i ny flik)</span>
+                        </a>
+                      ) : (
+                        g.name
+                      )}
+                      {g.skills.length > 0 && <>: {g.skills.join(', ')}</>}
+                    </li>
+                  ))}
+                  {loose.length > 0 && <li>{loose.join(', ')}</li>}
+                </ul>
+              </dd>
             </>
           )
         }

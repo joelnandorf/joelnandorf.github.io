@@ -91,7 +91,7 @@ content:
             label: Länk till repot
             type: string
       - name: skills
-        label: Skills (t.ex. plugin:skill)
+        label: Skills (t.ex. /plugin:skill)
         type: string
         list: true
       - name: screenshots
