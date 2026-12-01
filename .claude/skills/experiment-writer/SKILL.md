@@ -42,8 +42,12 @@ Brödtexten är beskrivningen på sidan och ska rymmas på en skärm eller två.
 - Inga påhittade motiv, resultat, mätvärden eller citat. Osäkert, ta bort eller fråga.
 - Ett påstående om att något fungerar kräver att du eller Joel sett det fungera. Annars hör det hemma under "inte provat".
 - Håll det kort. Om en mening inte tillför något som bilden eller koden inte redan visar, stryk den.
-- Skriv utan AI-klichéer (inga "inte X utan Y", staplade tretal eller säljspråk). Kör `humanizer` på texten vid behov.
+- Skriv utan AI-klichéer (inga "inte X utan Y", staplade tretal eller säljspråk).
 - Eventuellt nytt fält i frontmattern kräver ändring i både `src/content.config.ts` och `.pages.yml`.
+
+## Humanizer
+
+Kör alltid skillen `humanizer` på brödtexten, `summary` och alla `alt` och `caption` innan du avslutar. Gör det som filläge: ändra bara prosa och lämna frontmatterns nycklar, länkar, sökvägar och kod orörda. Humanizern får inte lägga till eller ta bort fakta, siffror eller reflektioner. Jämför före och efter, och återställ allt som ändrat innebörd, särskilt under "Det som inte fungerar".
 
 ## Avslut
 
