@@ -24,39 +24,25 @@ screenshots:
 draft: false
 ---
 
-Vikflyg lär ut tre pappersflygplan på ett vanligt A4: **Pilen** (10 steg, snabb och rak), **Glidaren** (13 steg, långsam och svävande) och **Nakamura-låset** (12 steg, lång och stabil). Det som skiljer sidan från en vanlig vikanvisning är att diagrammet viks framför dig, så att du ser exakt vart papperet ska.
+Vikflyg lär ut tre pappersflygplan på ett A4: Pilen (10 steg, snabb och rak), Glidaren (13 steg, långsam och svävande) och Nakamura-låset (12 steg, lång och stabil). Diagrammet viks framför dig, så du ser vart papperet ska. Dessutom finns en prototyp av en flygsimulator där planen kastas över en världskarta.
 
-### Så började det
+### Så gick det till
 
-Vikflyg började som en Claude-artefakt: en enda HTML-sida som lär ut tre modeller på ett A4, **Pilen** (10 steg), **Glidaren** (13) och **Nakamura-låset** (12), med animerade diagram i stil med en japansk origamibok. Den 30 november gjorde jag den till en riktig sajt i ett eget repo, [joelnandorf/vikflyg](https://github.com/joelnandorf/vikflyg).
-
-### Från artefakt till sajt
-
-1. **Spec först.** Jag gav Claude artefakten och körde `to-spec` från Matt Pococks skills. Innan det ställde Claude upp repot: GitHub Issues som ärendehantering, fyra triage-etiketter och en `CLAUDE.md` som pekar på dem.
-2. **Ett enda testställe.** Claude föreslog att bara vikmotorn skulle testas (en modelldefinition in, papperets tillstånd per steg ut). Jag svarade "seam OK", och specen publicerades som ärende #1: statisk och offline, på svenska, med animerade diagram, ett 3D-plan i sista steget, en notationsguide, en felsökningstabell, utskrift och en kort historik.
-3. **Genomförande.** Jag skrev "implement issue 1". Claude delade upp artefaktens skript i moduler (`engine`, `draw`, `models`, `player`, `main`), skrev 12 tester för vikmotorn och granskade sidan i en riktig webbläsare på dator, mobil och i utskrift. Där visade sig att varje modell hamnade på två utskriftssidor, trots att specen sa ett A4 per modell, och det rättades. Resultatet blev PR #2.
-
-### Flygsimulatorn
-
-Samma kväll frågade jag: _hur kan jag göra en flygsimulator med pappersflygplanen, där de kastas från kända platser med verkliga miljöer?_ Claude svarade med tre delar och ett svårt val: Cesium med Googles fotorealistiska 3D-miljöer (kräver nyckel och binder en till Googles villkor), Cesium ion med fri nivå, eller three.js med egna modeller. Jag valde gratisvarianten och byggde sedan i fem steg, där varje steg var ett förslag från Claude som jag godkände med ett kort "ja":
-
-1. **Prototyp:** fysik för en glidare som punktmassa (lyft, motstånd, stall, sväng, vind, landning) och fyra startplatser. Fysiken ligger som ren kod med tester.
-2. **Tre flygegenskaper:** Pilen vill ha ett hårt kast och flyger snabbt, Glidaren är långsammast och sjunker minst, Nakamura-låset har bäst glidtal och flyger längst.
-3. **Platser, mål och poäng:** sju platser, tre spelsätt (längst, längst tid i luften, träffa målet) och rekord som sparas i webbläsaren.
-4. **Pekstyrning:** en analog spak och en kastknapp för mobil.
-5. **Vikta 3D-modeller:** planet ritas från själva vikningen i stället för som lådor, med skuggning efter lutning.
-
-Det gav PR #3 och 40 tester.
+1. Vikflyg började som en Claude-artefakt: en HTML-sida med animerade diagram. Den 30 november gjorde jag den till ett eget repo, [joelnandorf/vikflyg](https://github.com/joelnandorf/vikflyg).
+2. Jag började med en spec. Claude satte först upp repot (GitHub Issues, fyra triage-etiketter, en `CLAUDE.md`) och föreslog att bara vikmotorn skulle testas. Jag svarade "seam OK", och specen blev ärende #1.
+3. På "implement issue 1" delade Claude artefakten i moduler, skrev 12 tester och granskade sidan i webbläsare på dator, mobil och i utskrift. Då syntes att varje modell fick två utskriftssidor i stället för en. Det rättades i PR #2.
+4. Samma kväll frågade jag hur man gör en flygsimulator där planen kastas från kända platser. Claude lade fram tre vägar: Cesium med Googles 3D-miljöer (kräver nyckel och Googles villkor), Cesium ion med fri nivå, eller three.js. Jag valde den gratis.
+5. Simulatorn byggdes i fem steg som jag godkände med ett kort "ja": fysik och fyra platser, egna flygegenskaper per modell, sju platser med tre spelsätt och rekord, pekstyrning, och till sist plan som ritas från själva vikningen. Det blev PR #3 och 40 tester.
 
 ### Det som fungerar
 
 - Vikmotorn och flygfysiken: 40 tester går igenom (`npm test`, kört i dag mot repot).
-- Sidan med de tre modellerna är granskad i headless Chromium på dator, mobil och i utskrift. Utskriften hade två sidor per modell i stället för en, och det rättades.
+- Sidan med de tre modellerna är granskad i headless Chromium på dator, mobil och i utskrift.
 - Simulatorn kastar planet från sju platser i tre spelsätt, och rekorden sparas i webbläsaren.
 
 ### Det som inte fungerar eller inte är provat
 
-- Inget är provat på en riktig telefon, bara i headless Chromium. Pekstyrningen med spak och kastknapp har alltså aldrig hållits i en hand.
+- Inget är provat på en riktig telefon, bara i headless Chromium. Pekstyrningen med spak och kastknapp har aldrig hållits i en hand.
 - Terräng och 3D-byggnader kräver en gratis Cesium ion-token och är inte provade. Utan token flyger planet över OpenStreetMap-kartan på ett platt klot.
-- Flygvärdena, till exempel vingytan, är uppskattningar. Om ett plan _känns_ rätt att flyga är inte bedömt, och planet ritas 25 gånger större än verkligheten för att synas.
+- Flygvärdena, till exempel vingytan, är uppskattningar. Om ett plan känns rätt att flyga är inte bedömt, och planet ritas 25 gånger större än verkligheten för att synas.
 - Googles fotorealistiska miljöer är inte med. Jag valde bort dem för att slippa nyckeln och villkoren.
