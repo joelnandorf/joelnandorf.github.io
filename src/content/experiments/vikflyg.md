@@ -42,13 +42,9 @@ Vikflyg lär ut tre pappersflygplan på ett A4: Pilen (10 steg, snabb och rak), 
 4. Samma kväll frågade jag hur man gör en flygsimulator där planen kastas från kända platser. Claude lade fram tre vägar: Cesium med Googles 3D-miljöer (kräver nyckel och Googles villkor), Cesium ion med fri nivå, eller three.js. Jag valde den gratis.
 5. Simulatorn byggdes i fem steg som jag godkände med ett kort "ja": fysik och fyra platser, egna flygegenskaper per modell, sju platser med tre spelsätt och rekord, pekstyrning, och till sist plan som ritas från själva vikningen. Det blev PR #3 och 40 tester.
 
-### Det som fungerar
-
 - Vikmotorn och flygfysiken: 40 tester går igenom (`npm test`, kört i dag mot repot).
 - Sidan med de tre modellerna är granskad i headless Chromium på dator, mobil och i utskrift.
 - Simulatorn kastar planet från sju platser i tre spelsätt, och rekorden sparas i webbläsaren.
-
-### Det som inte fungerar eller inte är provat
 
 - Inget är provat på en riktig telefon, bara i headless Chromium. Pekstyrningen med spak och kastknapp har aldrig hållits i en hand.
 - Terräng och 3D-byggnader kräver en gratis Cesium ion-token och är inte provade. Utan token flyger planet över OpenStreetMap-kartan på ett platt klot.
