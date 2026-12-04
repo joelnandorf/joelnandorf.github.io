@@ -1,5 +1,5 @@
 ---
-name: ny-repo
+name: nytt-repo
 description: Skapar ett nytt GitHub-repo med en enkel grundstruktur som agenter och människor lätt hittar i, förberett för Matt Pococks skills.
 disable-model-invocation: true
 ---
