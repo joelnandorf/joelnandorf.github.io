@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/experiment/[slug].astro"
+        ],
+        "createdAt": "2026-12-04T19:11:32.474Z",
+        "reason": "Lightbox-img har medvetet tom src, den sätts av skriptet vid öppning (verifierat i koden, inte bekräftat av användaren)"
+      }
+    ]
+  }
+}
