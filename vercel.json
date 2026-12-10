@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/vikflyg", "destination": "/vikflyg/", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/vikflyg/",
+      "destination": "https://joelnandorf.github.io/vikflyg/"
+    },
+    {
+      "source": "/vikflyg/:path*",
+      "destination": "https://joelnandorf.github.io/vikflyg/:path*"
+    }
+  ]
+}

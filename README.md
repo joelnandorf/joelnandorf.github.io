@@ -7,7 +7,7 @@ Personlig sida för Joel Nandorf — namn, kort presentation och kontaktuppgifte
 - [Astro](https://astro.build) — statisk sajtgenerator
 - [Tailwind CSS](https://tailwindcss.com) (v4, via Vite-plugin)
 - [Pages CMS](https://pagescms.org) — redigera innehåll via webbgränssnitt (se [`.pages.yml`](.pages.yml))
-- Deploy till GitHub Pages via GitHub Actions
+- Publiceras på [Vercel](https://vercel.com)
 
 ## Kom igång
 
@@ -50,7 +50,9 @@ Texten på startsidan ligger i [`src/content/pages/home.md`](src/content/pages/h
 
 ## Deploy
 
-Varje push till `main` bygger och publicerar sajten till GitHub Pages via workflowen i [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+Sajten ligger på Vercel i projektet `nandorf-dev`. Varje push till `main` publiceras till produktion och varje PR får en förhandsversion.
+
+`/vikflyg/` byggs inte här. Den kommer från repot [joelnandorf/vikflyg](https://github.com/joelnandorf/vikflyg) på GitHub Pages och hämtas in via en rewrite i [`vercel.json`](vercel.json).
 
 ## Lägga till ett AI-experiment
 
